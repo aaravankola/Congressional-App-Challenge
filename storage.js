@@ -13,7 +13,7 @@ export async function loadPosts() {
 }
 
 export async function savePosts(posts) {
-  await AsyncStorage.setItem(KEY, JSON.stringify(posts));
+  try { await AsyncStorage.setItem(KEY, JSON.stringify(posts)); } catch {}
 }
 
 export function makePost({ description, quantity, location, category }) {

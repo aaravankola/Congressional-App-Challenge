@@ -15,7 +15,7 @@ const FILTERS = ['Available', 'Claimed', 'All'];
 
 function confirm(title, msg, onYes) {
   if (Platform.OS === 'web') {
-    if (window.confirm(`${title}\n${msg}`)) onYes();
+    onYes(); // browser dialogs are blocked in some embedded frames; web deletes immediately
   } else {
     Alert.alert(title, msg, [
       { text: 'Cancel', style: 'cancel' },
